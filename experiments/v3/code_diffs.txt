@@ -1,0 +1,68 @@
+--- original full_run.py (as run)
++++ experiments/v3/code/full_run.py
+@@ -53,5 +53,5 @@
+-WT = V3.parents[1]                                  # the checkout that holds work/
+-MAIN = Path("<workspace path>")    # holds the data cache (not tracked by git)
+-PIPE = MAIN / "work" / "<workspace folder>" / "rssns_for_mi_EEG" / "src"
+-CODE_FILES = [V3 / "full_run.py", V3 / "screen_v3.py", V3 / "screen_v3_spiking.py", V3.parent / "v2x-screens" / "screen_v2x.py",
+-              MAIN / "work" / "<workspace folder>" / "screen_common.py"] + [PIPE / n for n in
++EXP = V3.parent                                     # experiments/
++WT = EXP.parent                                     # the repository root
++PIPE = EXP / "v1.4" / "code" / "src"
++CODE_FILES = [V3 / "code" / "full_run.py", V3 / "code" / "screen_v3.py", V3 / "code" / "screen_v3_spiking.py",
++              EXP / "v2.x" / "code" / "screen_v2x.py", EXP / "v1.5" / "code" / "screen_common.py"] + [PIPE / n for n in
+@@ -59 +59 @@
+-DATA_CACHE = MAIN / "work" / "<workspace folder>" / "cache" / "processed_v14.pkl"
++DATA_CACHE = EXP / "v1.5" / "code" / "cache" / "processed_v14.pkl"  # built by screen_common.py (not in the repository)
+@@ -76 +76 @@
+-            "uncommitted_code_files": [l[3:] for l in git("status", "--porcelain", "--", "work/v3", "work/v2x-screens").splitlines()
++            "uncommitted_code_files": [l[3:] for l in git("status", "--porcelain", "--", "experiments/v3", "experiments/v2.x").splitlines()
+@@ -78 +78 @@
+-            "code_sha256": {str(p).replace(str(MAIN) + "/", "").replace("", ""): sha256(p) for p in CODE_FILES},
++            "code_sha256": {str(p.relative_to(WT)): sha256(p) for p in CODE_FILES},
+--- original screen_v3.py (as run)
++++ experiments/v3/code/screen_v3.py
+@@ -6 +6 @@
+-          conv  EEGNet block 1 in front (ConvFrontEnd of ../v2x-screens/screen_v2x.py): 8 values per step, 64 steps
++          conv  EEGNet block 1 in front (ConvFrontEnd of ../../v2.x/code/screen_v2x.py): 8 values per step, 64 steps
+@@ -39,2 +39,2 @@
+-V3 = Path(__file__).resolve().parent
+-sys.path.insert(0, str(V3.parent / "v2x-screens"))
++V3 = Path(__file__).resolve().parents[1]  # experiments/v3/: results, logs and weights are written here
++sys.path.insert(0, str(V3.parent / "v2.x" / "code"))  # screen_v2x.py: ConvFrontEnd, data access
+--- original screen_v2x.py (as run)
++++ experiments/v2.x/code/screen_v2x.py
+@@ -3,2 +3,3 @@
+-Arms (plan: work/v2x-plan/README.md)
+-  base17        group pipeline RSNN: 22 raw EEG inputs -> 17 recurrent LIF neurons, 256 steps        (reference)
++Arms (see ../README.md)
++  base17        the main pipeline's RSNN architecture (22 raw EEG inputs -> 17 recurrent LIF neurons, 256 steps),
++                trained with this screen's settings (batch 64, gradient clipping, v1.4 initialisation)   (reference)
+@@ -37,3 +38,3 @@
+-HERE = Path(__file__).resolve().parent
+-MAIN = Path("<workspace path>")  # main checkout: holds the data cache, which git does not track
+-sys.path.insert(0, str(MAIN / "work" / "<workspace folder>"))
++HERE = Path(__file__).resolve().parents[1]  # experiments/v2.x/: results, audit and logs are written here
++EXP = HERE.parent                           # experiments/
++sys.path.insert(0, str(EXP / "v1.5" / "code"))  # screen_common.py: data cache, folds, the v1.4 pipeline code
+--- original screen_common.py (as run)
++++ experiments/v1.5/code/screen_common.py
+@@ -27,2 +27,2 @@
+-WORK = HERE.parent
+-SRC = WORK / "<workspace folder>" / "rssns_for_mi_EEG" / "src"
++EXP = HERE.parents[1]  # experiments/: this file sits in experiments/<version>/code/
++SRC = EXP / "v1.4" / "code" / "src"  # the screens use the v1.4 pipeline code unchanged
+@@ -42,3 +42,2 @@
+-BENCH = WORK / "<workspace folder>{}/rssns_for_mi_EEG/results/benchmark"
+-V1_RUN = Path(str(BENCH).format("1")) / "20261029_141407"     # EEGNet checkpoints (v1.4 copied EEGNet from v1)
+-V14_RUN = Path(str(BENCH).format("1.4")) / "20261103_175004"  # RSNN and RNN checkpoints
++V1_RUN = EXP / "v1" / "results" / "20261029_141407"     # EEGNet checkpoints (v1.4 copied EEGNet from v1)
++V14_RUN = EXP / "v1.4" / "results" / "20261103_175004"  # RSNN and RNN checkpoints
+@@ -46,0 +46,7 @@
++
++
++def results_dir(name: str) -> Path:
++    """Result folder of one screen: experiments/<name>/results (name = v1.5, v1.6 or v1.7)."""
++    return EXP / name / "results"
++
++

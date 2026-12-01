@@ -1,0 +1,9 @@
+[raw_sgru64_s2_r2] pretraining
+  pretrain epoch 100/500 | val_loss 1.6451 val_acc 0.434 | elapsed 442s
+  pretrain epoch 200/500 | val_loss 2.3507 val_acc 0.439 | elapsed 883s
+  pretrain epoch 300/500 | val_loss 3.4107 val_acc 0.399 | elapsed 1324s
+  pretrain epoch 400/500 | val_loss 3.9636 val_acc 0.416 | elapsed 1766s
+  pretrain epoch 500/500 | val_loss 4.5857 val_acc 0.387 | elapsed 2208s
+[raw_sgru64_s2_r2] fine-tuning
+  finetune epoch 100/100 | val_loss 1.5426 val_acc 0.431 | elapsed 69s
+{"job": "raw_sgru64_s2_r2", "ft_ft_val": 0.41379310344827586, "kappa": 0.221, "kept_epoch": {"pretrain": 45, "finetune": 20}, "seconds": 2283.9}

@@ -1,0 +1,742 @@
+{
+ "job": "raw_slstm64_s2_r6",
+ "arm": "raw_slstm64",
+ "status": "completed",
+ "target": 2,
+ "repeat": 6,
+ "training_labels_shuffled": false,
+ "model": {
+  "front_end": "none (22 standardized channels)",
+  "unit": "slstm",
+  "hidden": 64,
+  "readout": "mean spike rate",
+  "steps": 256,
+  "trainable_params": 22789,
+  "params_per_tensor": {
+   "cell.threshold": 1,
+   "cell.lstm_cell.weight_ih": 5632,
+   "cell.lstm_cell.weight_hh": 16384,
+   "cell.lstm_cell.bias_ih": 256,
+   "cell.lstm_cell.bias_hh": 256,
+   "readout.weight": 256,
+   "readout.bias": 4
+  },
+  "threshold_start": 0.05,
+  "surrogate": "fast sigmoid, slope 25.0",
+  "reset": "none"
+ },
+ "training": {
+  "optimizer": "Adam (default betas and epsilon, no weight decay)",
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "pretrain_epochs": 500,
+  "finetune_epochs": 100,
+  "pretrain_dropout": 0.25,
+  "finetune_dropout": 0.5,
+  "grad_clip_norm": 1.0,
+  "loss": "cross-entropy",
+  "selection": "epoch with the lowest validation loss, per phase"
+ },
+ "fold": {
+  "seed": 2232,
+  "finetune_seed": 2233,
+  "pretrain_subjects": [
+   3,
+   5,
+   6,
+   7,
+   8
+  ],
+  "pretrain_validation_subjects": [
+   1,
+   4,
+   9
+  ],
+  "n_trials": {
+   "pre_train": 1440,
+   "pre_val": 864,
+   "ft_train": 230,
+   "ft_val": 58,
+   "target_s1": 288
+  },
+  "class_counts": {
+   "pre_train": [
+    360,
+    360,
+    360,
+    360
+   ],
+   "pre_val": [
+    216,
+    216,
+    216,
+    216
+   ],
+   "ft_train": [
+    57,
+    58,
+    58,
+    57
+   ],
+   "ft_val": [
+    15,
+    14,
+    14,
+    15
+   ]
+  },
+  "finetune_train_idx": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   19,
+   22,
+   23,
+   24,
+   26,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   36,
+   37,
+   38,
+   39,
+   40,
+   43,
+   44,
+   45,
+   48,
+   50,
+   51,
+   53,
+   55,
+   56,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   69,
+   70,
+   71,
+   74,
+   75,
+   77,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   86,
+   87,
+   89,
+   91,
+   92,
+   93,
+   94,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   104,
+   105,
+   108,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   120,
+   121,
+   122,
+   123,
+   124,
+   126,
+   127,
+   128,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   139,
+   140,
+   141,
+   142,
+   143,
+   146,
+   147,
+   148,
+   150,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   160,
+   161,
+   162,
+   163,
+   164,
+   166,
+   167,
+   168,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   181,
+   182,
+   183,
+   184,
+   186,
+   187,
+   188,
+   189,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   225,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   236,
+   237,
+   238,
+   239,
+   240,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   271,
+   272,
+   274,
+   275,
+   276,
+   277,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287
+  ],
+  "finetune_val_idx": [
+   4,
+   17,
+   18,
+   20,
+   21,
+   25,
+   27,
+   30,
+   35,
+   41,
+   42,
+   46,
+   47,
+   49,
+   52,
+   54,
+   57,
+   68,
+   72,
+   73,
+   76,
+   78,
+   85,
+   88,
+   90,
+   95,
+   102,
+   103,
+   106,
+   107,
+   109,
+   119,
+   125,
+   129,
+   137,
+   138,
+   144,
+   145,
+   149,
+   151,
+   159,
+   165,
+   169,
+   180,
+   185,
+   190,
+   203,
+   215,
+   224,
+   226,
+   235,
+   241,
+   242,
+   251,
+   260,
+   270,
+   273,
+   278
+  ],
+  "sessions_used": [
+   "session 1 (0train)"
+  ]
+ },
+ "provenance": {
+  "git_commit": "development workspace commit (not public); the code is identified by code_sha256",
+  "uncommitted_code_files": [],
+  "code_sha256": {
+   "experiments/v3/code/full_run.py": "3492f03e2d95fade6043d3a2de40a3fb9b5e079a234db21e91e9d61911a2ca42",
+   "experiments/v3/code/screen_v3.py": "081199dbfa8189840b4c1bbe722143152e3d2729eea49efe1bbe6b2cd3b5fb3f",
+   "experiments/v3/code/screen_v3_spiking.py": "c2de7ebbcf19641d08ff3d2e6406def4bad31c0bd6b02f3fc59bbb69c8fafcdd",
+   "experiments/v2.x/code/screen_v2x.py": "3a80d94dad5c97bfc84947f78fb3129db01478b0754b3217c955dc1df48a71a0",
+   "experiments/v1.5/code/screen_common.py": "21c7f3a6d68486c6816c288b88ad6b0b874a9fa2fc9df07fb467ceb2a9c641e7",
+   "experiments/v1.4/code/src/models.py": "ea616ce4ae8f54b957b3b2205b34b9bb9f34f5a803342a3a4d6ef67356692717",
+   "experiments/v1.4/code/src/training.py": "bfdad0a0463cb130ff075806965ded78b1ac2347b8fbf709710d51611bd390e2",
+   "experiments/v1.4/code/src/folds.py": "d25d80035904dbdb5aeeb5c2117d7941ac9dc8c1529ba8cd3e2c381fbdd84792",
+   "experiments/v1.4/code/src/benchmark_config.py": "d3f09ba7a340b08386149c867e8ccff56ceafcdd3deea106444d7ca9953be8b1",
+   "experiments/v1.4/code/src/preprocess_data.py": "25427b591d2c91ae1093c63051e52800e7458ce9f453d9cf146b8e306a56f8c8",
+   "experiments/v1.4/code/src/download_data.py": "0a2957af2287492b7f66cb5580f16e500fb962e9ccc1cb91b43e00788e397c2d"
+  },
+  "data_cache_sha256": "b820ce1c9400a18023a780ab6a453300696640556db143d04ee91796b4b5fbd1",
+  "dataset": "BCI Competition IV 2a (MOABB BNCI2014_001), preprocessed by the v1.4 pipeline code: 22 EEG channels, 4-40 Hz, 128 Hz, 0.5-2.5 s after the cue, values in microvolts"
+ },
+ "environment": {
+  "python": "3.12.14",
+  "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "torch": "2.4.0+cu121",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "snntorch": "1.0.0",
+  "moabb": "1.7.2",
+  "cuda": "12.1",
+  "cudnn": 90100,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_driver_and_memory": "595.99.02, 8188 MiB",
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "deterministic_algorithms": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+ },
+ "firing_at_init": {
+  "median_rate": 0.2450408935546875,
+  "frac_silent": 0.046875,
+  "frac_saturated": 0.015625
+ },
+ "grad_norms_at_init": {
+  "cell.threshold": 0.006805069744586945,
+  "cell.lstm_cell.weight_ih": 0.003968438599258661,
+  "cell.lstm_cell.weight_hh": 0.0,
+  "cell.lstm_cell.bias_ih": 0.0018739565275609493,
+  "cell.lstm_cell.bias_hh": 0.0018739565275609493,
+  "readout.weight": 0.17721661925315857,
+  "readout.bias": 0.06466025114059448
+ },
+ "kept_epoch": {
+  "pretrain": 145,
+  "finetune": 73
+ },
+ "metrics": {
+  "pretrained_kept": {
+   "pre_train": {
+    "n": 1440,
+    "loss": 1.1887545585632324,
+    "accuracy": 0.4465277777777778,
+    "kappa": 0.26203703703703707,
+    "macro_f1": 0.4287426887087822,
+    "confusion_matrix_rows_true": [
+     [
+      234,
+      81,
+      26,
+      19
+     ],
+     [
+      104,
+      217,
+      20,
+      19
+     ],
+     [
+      175,
+      70,
+      68,
+      47
+     ],
+     [
+      122,
+      58,
+      56,
+      124
+     ]
+    ]
+   },
+   "pre_val": {
+    "n": 864,
+    "loss": 1.2224959135055542,
+    "accuracy": 0.4386574074074074,
+    "kappa": 0.2515432098765432,
+    "macro_f1": 0.4028460919431701,
+    "confusion_matrix_rows_true": [
+     [
+      126,
+      72,
+      3,
+      15
+     ],
+     [
+      34,
+      148,
+      2,
+      32
+     ],
+     [
+      70,
+      62,
+      22,
+      62
+     ],
+     [
+      47,
+      62,
+      24,
+      83
+     ]
+    ]
+   },
+   "target_s1": {
+    "n": 288,
+    "loss": 1.4327250719070435,
+    "accuracy": 0.2534722222222222,
+    "kappa": 0.00462962962962965,
+    "macro_f1": 0.16193609022556393,
+    "confusion_matrix_rows_true": [
+     [
+      52,
+      20,
+      0,
+      0
+     ],
+     [
+      51,
+      21,
+      0,
+      0
+     ],
+     [
+      54,
+      18,
+      0,
+      0
+     ],
+     [
+      51,
+      21,
+      0,
+      0
+     ]
+    ]
+   },
+   "ft_val": {
+    "n": 58,
+    "loss": 1.457849144935608,
+    "accuracy": 0.1896551724137931,
+    "kappa": -0.08475925189017097,
+    "macro_f1": 0.11363636363636363,
+    "confusion_matrix_rows_true": [
+     [
+      9,
+      6,
+      0,
+      0
+     ],
+     [
+      12,
+      2,
+      0,
+      0
+     ],
+     [
+      9,
+      5,
+      0,
+      0
+     ],
+     [
+      9,
+      6,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "finetuned_last_epoch": {
+   "ft_train": {
+    "n": 230,
+    "loss": 1.3126789331436157,
+    "accuracy": 0.3869565217391304,
+    "kappa": 0.18254688445251055,
+    "macro_f1": 0.3777329305156145,
+    "confusion_matrix_rows_true": [
+     [
+      24,
+      20,
+      9,
+      4
+     ],
+     [
+      10,
+      32,
+      6,
+      10
+     ],
+     [
+      13,
+      16,
+      13,
+      16
+     ],
+     [
+      15,
+      14,
+      8,
+      20
+     ]
+    ]
+   },
+   "ft_val": {
+    "n": 58,
+    "loss": 1.3680129051208496,
+    "accuracy": 0.29310344827586204,
+    "kappa": 0.058590657165478954,
+    "macro_f1": 0.27457264957264954,
+    "confusion_matrix_rows_true": [
+     [
+      5,
+      4,
+      3,
+      3
+     ],
+     [
+      2,
+      8,
+      2,
+      2
+     ],
+     [
+      3,
+      5,
+      2,
+      4
+     ],
+     [
+      5,
+      5,
+      3,
+      2
+     ]
+    ]
+   }
+  },
+  "finetuned_kept": {
+   "ft_train": {
+    "n": 230,
+    "loss": 1.324944257736206,
+    "accuracy": 0.3826086956521739,
+    "kappa": 0.17668708563361823,
+    "macro_f1": 0.37290818779729706,
+    "confusion_matrix_rows_true": [
+     [
+      24,
+      20,
+      10,
+      3
+     ],
+     [
+      9,
+      32,
+      8,
+      9
+     ],
+     [
+      11,
+      19,
+      12,
+      16
+     ],
+     [
+      17,
+      12,
+      8,
+      20
+     ]
+    ]
+   },
+   "ft_val": {
+    "n": 58,
+    "loss": 1.3676934242248535,
+    "accuracy": 0.3103448275862069,
+    "kappa": 0.08045977011494254,
+    "macro_f1": 0.28918801106301106,
+    "confusion_matrix_rows_true": [
+     [
+      5,
+      4,
+      3,
+      3
+     ],
+     [
+      2,
+      9,
+      1,
+      2
+     ],
+     [
+      4,
+      3,
+      2,
+      5
+     ],
+     [
+      6,
+      5,
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "pre_pre_train": 0.4465277777777778,
+ "pre_pre_val": 0.4386574074074074,
+ "pre_target_s1": 0.2534722222222222,
+ "pre_ft_val": 0.1896551724137931,
+ "ft_ft_train": 0.3826086956521739,
+ "ft_ft_val": 0.3103448275862069,
+ "ft_ft_val_last_epoch": 0.29310344827586204,
+ "firing_after_finetuning": {
+  "median_rate": 0.02499999850988388,
+  "frac_silent": 0.015625,
+  "frac_saturated": 0.0
+ },
+ "threshold_after_finetuning": 0.2842727303504944,
+ "largest_loss": 1.457849173710264,
+ "non_finite_loss": false,
+ "times": {
+  "started": "2026-11-29T14:02:30-06:00",
+  "finished": "2026-11-29T14:48:06-06:00",
+  "pretrain_seconds": 2646.1,
+  "finetune_seconds": 79.4,
+  "total_seconds": 2735.9
+ },
+ "gpu_peak_memory_mb": 200.7,
+ "files": {
+  "history": "histories/raw_slstm64_s2_r6.csv.gz",
+  "predictions": "predictions/raw_slstm64_s2_r6.json",
+  "weights": "weights/raw_slstm64_s2_r6.pt",
+  "weights_sha256": "461795640c77d14a53d3f4f23a893fd0f79db15ade3b13e81bd7c4b241d2ab4a",
+  "weights_bytes": 190104,
+  "log": "../logs/full_raw_slstm64_s2_r6.txt"
+ }
+}

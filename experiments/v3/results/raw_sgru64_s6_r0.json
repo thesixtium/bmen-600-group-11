@@ -1,0 +1,60 @@
+{
+ "arm": "raw_sgru64",
+ "front_end": false,
+ "unit": "sgru",
+ "hidden": 64,
+ "readout": "mean spike rate",
+ "threshold_start": 0.05,
+ "surrogate_slope": 25.0,
+ "steps": 256,
+ "target": 6,
+ "repeat": 0,
+ "fold_seed": 2626,
+ "trainable_params": 17157,
+ "batch_size": 64,
+ "pretrain_epochs": 500,
+ "finetune_epochs": 100,
+ "firing_at_init": {
+  "median_rate": 0.4116668701171875,
+  "frac_silent": 0.0,
+  "frac_saturated": 0.359375
+ },
+ "grad_norms_at_init": {
+  "threshold": 0.0009437456610612571,
+  "cell.weight_ih": 0.004341340158134699,
+  "cell.weight_hh": 0.0016625956632196903,
+  "cell.bias_ih": 0.004524172283709049,
+  "cell.bias_hh": 0.002257121028378606,
+  "readout.weight": 0.22888825833797455,
+  "readout.bias": 0.0620306171476841
+ },
+ "pre_pre_train": 0.5680555555555555,
+ "pre_pre_val": 0.4340277777777778,
+ "pre_target_s1": 0.2986111111111111,
+ "pre_ft_val": 0.3448275862068966,
+ "pretrain_best_epoch": 42,
+ "ft_ft_train": 0.3695652173913043,
+ "ft_ft_val": 0.3620689655172414,
+ "finetune_best_epoch": 5,
+ "firing_after_finetuning": {
+  "median_rate": 0.2957710325717926,
+  "frac_silent": 0.0,
+  "frac_saturated": 0.0
+ },
+ "threshold_after_finetuning": 0.17506732046604156,
+ "max_loss": 7.011389131899233,
+ "started": "2026-11-25T09:22:41",
+ "finished": "2026-11-25T10:00:06",
+ "pretrain_seconds": 2169.915374252945,
+ "finetune_seconds": 68.54372470686212,
+ "seconds": 2244.7699308618903,
+ "deterministic": true,
+ "weights_file": "weights/raw_sgru64_s6_r0.pt",
+ "environment": {
+  "python": "3.12.14",
+  "torch": "2.4.0+cu121",
+  "snntorch": "1.0.0",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ }
+}

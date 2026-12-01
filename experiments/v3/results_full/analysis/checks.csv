@@ -1,0 +1,32 @@
+check,arm,result,pass
+repeat 0 equals the screen result,raw_lstm64,"9 equal, 0 different",True
+no non-finite loss,raw_lstm64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",raw_lstm64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+repeat 0 equals the screen result,raw_gru64,"9 equal, 0 different",True
+no non-finite loss,raw_gru64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",raw_gru64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+repeat 0 equals the screen result,conv_lstm64,"9 equal, 0 different",True
+no non-finite loss,conv_lstm64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",conv_lstm64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+repeat 0 equals the screen result,conv_gru64,"9 equal, 0 different",True
+no non-finite loss,conv_gru64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",conv_gru64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+repeat 0 equals the screen result,raw_slstm64,"9 equal, 0 different",True
+no non-finite loss,raw_slstm64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",raw_slstm64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+spiking layer neither silent nor saturated after fine-tuning,raw_slstm64,"median rate 0.057, silent 10.4%, above 0.5 0.0%",True
+repeat 0 equals the screen result,raw_sgru64,"9 equal, 0 different",True
+no non-finite loss,raw_sgru64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",raw_sgru64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+spiking layer neither silent nor saturated after fine-tuning,raw_sgru64,"median rate 0.270, silent 0.1%, above 0.5 6.9%",True
+repeat 0 equals the screen result,conv_slstm64,"9 equal, 0 different",True
+no non-finite loss,conv_slstm64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",conv_slstm64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+spiking layer neither silent nor saturated after fine-tuning,conv_slstm64,"median rate 0.072, silent 7.0%, above 0.5 1.8%",True
+repeat 0 equals the screen result,conv_sgru64,"9 equal, 0 different",True
+no non-finite loss,conv_sgru64,0 of 90 jobs,True
+"identical code in every job (SHA-256 of all code files), no uncommitted code",conv_sgru64,1 code version(s); 0 jobs with uncommitted code; git commits recorded: develop,True
+spiking layer neither silent nor saturated after fine-tuning,conv_sgru64,"median rate 0.185, silent 7.5%, above 0.5 8.1%",True
+identical code across all arms,all,1 code version(s),True
+no failed job,all,0 failed: ,True
+result files unchanged since SHA256SUMS was written,all,0 files differ or are missing,True

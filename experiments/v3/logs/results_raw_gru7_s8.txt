@@ -1,0 +1,15 @@
+[raw_gru7 s8_r0] pretraining
+  epoch 50/500 | val_loss 1.6014 val_acc 0.251 | elapsed 4s
+  epoch 100/500 | val_loss 1.7319 val_acc 0.256 | elapsed 8s
+  epoch 150/500 | val_loss 1.8693 val_acc 0.264 | elapsed 11s
+  epoch 200/500 | val_loss 1.9127 val_acc 0.247 | elapsed 15s
+  epoch 250/500 | val_loss 1.8807 val_acc 0.252 | elapsed 21s
+  epoch 300/500 | val_loss 1.9893 val_acc 0.252 | elapsed 28s
+  epoch 350/500 | val_loss 1.9357 val_acc 0.247 | elapsed 35s
+  epoch 400/500 | val_loss 2.0067 val_acc 0.253 | elapsed 41s
+  epoch 450/500 | val_loss 2.1162 val_acc 0.265 | elapsed 48s
+  epoch 500/500 | val_loss 2.1146 val_acc 0.257 | elapsed 55s
+[raw_gru7 s8_r0] fine-tuning
+  epoch 50/100 | val_loss 1.2665 val_acc 0.431 | elapsed 1s
+  epoch 100/100 | val_loss 1.1710 val_acc 0.414 | elapsed 2s
+{"arm": "raw_gru7", "target": 8, "trainable_params": 683, "pre_target_s1": 0.2708333333333333, "ft_ft_val": 0.46551724137931033, "seconds": 57.875734989997}

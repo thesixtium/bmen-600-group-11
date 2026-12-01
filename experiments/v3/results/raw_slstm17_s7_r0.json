@@ -1,0 +1,60 @@
+{
+ "arm": "raw_slstm17",
+ "front_end": false,
+ "unit": "slstm",
+ "hidden": 17,
+ "readout": "mean spike rate",
+ "threshold_start": 0.05,
+ "surrogate_slope": 25.0,
+ "steps": 256,
+ "target": 7,
+ "repeat": 0,
+ "fold_seed": 2726,
+ "trainable_params": 2861,
+ "batch_size": 64,
+ "pretrain_epochs": 500,
+ "finetune_epochs": 100,
+ "firing_at_init": {
+  "median_rate": 0.3317413330078125,
+  "frac_silent": 0.05882352963089943,
+  "frac_saturated": 0.11764705926179886
+ },
+ "grad_norms_at_init": {
+  "cell.threshold": 0.012021156959235668,
+  "cell.lstm_cell.weight_ih": 0.0024178281892091036,
+  "cell.lstm_cell.weight_hh": 0.0,
+  "cell.lstm_cell.bias_ih": 0.0024703426752239466,
+  "cell.lstm_cell.bias_hh": 0.0024703426752239466,
+  "readout.weight": 0.08691486716270447,
+  "readout.bias": 0.06246495619416237
+ },
+ "pre_pre_train": 0.4375,
+ "pre_pre_val": 0.2534722222222222,
+ "pre_target_s1": 0.24305555555555555,
+ "pre_ft_val": 0.2413793103448276,
+ "pretrain_best_epoch": 30,
+ "ft_ft_train": 0.45217391304347826,
+ "ft_ft_val": 0.41379310344827586,
+ "finetune_best_epoch": 100,
+ "firing_after_finetuning": {
+  "median_rate": 0.05344768613576889,
+  "frac_silent": 0.05882352963089943,
+  "frac_saturated": 0.0
+ },
+ "threshold_after_finetuning": 0.18340963125228882,
+ "max_loss": 1.6372965397658172,
+ "started": "2026-11-25T03:55:35",
+ "finished": "2026-11-25T04:39:47",
+ "pretrain_seconds": 2564.6808104598895,
+ "finetune_seconds": 77.2662024749443,
+ "seconds": 2651.2771729668602,
+ "deterministic": true,
+ "weights_file": "weights/raw_slstm17_s7_r0.pt",
+ "environment": {
+  "python": "3.12.14",
+  "torch": "2.4.0+cu121",
+  "snntorch": "1.0.0",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ }
+}

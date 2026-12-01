@@ -1,0 +1,11 @@
+<workspace>/.venv/lib/python3.12/site-packages/torch/nn/modules/conv.py:454: UserWarning: Using padding='same' with even kernel lengths and odd dilation may require a zero-padded copy of the input be created (Triggered internally at ../aten/src/ATen/native/Convolution.cpp:1031.)
+  return F.conv2d(input, weight, bias, self.stride,
+[conv_sgru64_s6_r0] pretraining
+  pretrain epoch 100/500 | val_loss 1.7280 val_acc 0.369 | elapsed 128s
+  pretrain epoch 200/500 | val_loss 2.2479 val_acc 0.378 | elapsed 251s
+  pretrain epoch 300/500 | val_loss 2.5410 val_acc 0.365 | elapsed 375s
+  pretrain epoch 400/500 | val_loss 3.4643 val_acc 0.328 | elapsed 498s
+  pretrain epoch 500/500 | val_loss 3.4283 val_acc 0.322 | elapsed 619s
+[conv_sgru64_s6_r0] fine-tuning
+  finetune epoch 100/100 | val_loss 1.4541 val_acc 0.448 | elapsed 20s
+{"job": "conv_sgru64_s6_r0", "ft_ft_val": 0.5344827586206896, "kappa": 0.383, "kept_epoch": {"pretrain": 15, "finetune": 24}, "seconds": 642.1}

@@ -1,0 +1,15 @@
+[raw_slstm17 s6_r0] pretraining
+  epoch 50/500 | val_loss 1.3493 val_acc 0.325 | elapsed 255s
+  epoch 100/500 | val_loss 1.3318 val_acc 0.358 | elapsed 511s
+  epoch 150/500 | val_loss 1.3223 val_acc 0.380 | elapsed 766s
+  epoch 200/500 | val_loss 1.3149 val_acc 0.388 | elapsed 1021s
+  epoch 250/500 | val_loss 1.3098 val_acc 0.407 | elapsed 1276s
+  epoch 300/500 | val_loss 1.3085 val_acc 0.411 | elapsed 1532s
+  epoch 350/500 | val_loss 1.3062 val_acc 0.416 | elapsed 1786s
+  epoch 400/500 | val_loss 1.3035 val_acc 0.424 | elapsed 2042s
+  epoch 450/500 | val_loss 1.3086 val_acc 0.414 | elapsed 2296s
+  epoch 500/500 | val_loss 1.3023 val_acc 0.422 | elapsed 2551s
+[raw_slstm17 s6_r0] fine-tuning
+  epoch 50/100 | val_loss 1.3037 val_acc 0.448 | elapsed 38s
+  epoch 100/100 | val_loss 1.2902 val_acc 0.483 | elapsed 77s
+{"arm": "raw_slstm17", "target": 6, "trainable_params": 2861, "pre_target_s1": 0.2604166666666667, "ft_ft_val": 0.4827586206896552, "seconds": 2637.3236832660623}

@@ -1,0 +1,36 @@
+question,arm,against,folds,arm_mean,against_mean,mean_difference,better,worse,rule_met
+gated unit against the RSNN on raw EEG,raw_lstm6,base17,9,0.391,0.42,-0.029,4,5,False
+gated unit against the RSNN on raw EEG,raw_gru7,base17,9,0.425,0.42,0.006,6,3,False
+gated unit against the RSNN on raw EEG,raw_lstm17,base17,9,0.42,0.42,-0.0,4,5,False
+gated unit against the RSNN on raw EEG,raw_gru17,base17,9,0.421,0.42,0.002,5,4,False
+gated unit against the RSNN on raw EEG,raw_lstm64,base17,9,0.46,0.42,0.04,6,3,False
+gated unit against the RSNN on raw EEG,raw_gru64,base17,9,0.51,0.42,0.09,9,0,True
+gated unit against the RSNN on raw EEG,raw_slstm17,base17,9,0.529,0.42,0.109,8,1,True
+gated unit against the RSNN on raw EEG,raw_sgru17,base17,9,0.464,0.42,0.044,7,2,True
+gated unit against the RSNN on raw EEG,raw_slstm64,base17,9,0.519,0.42,0.1,8,1,True
+gated unit against the RSNN on raw EEG,raw_sgru64,base17,9,0.502,0.42,0.082,9,0,True
+gated unit against the spiking layer behind the front end,conv_lstm17,conv_rsnn17,9,0.521,0.527,-0.006,5,4,False
+gated unit against the spiking layer behind the front end,conv_gru17,conv_rsnn17,9,0.525,0.527,-0.002,4,5,False
+gated unit against the spiking layer behind the front end,conv_lstm64,conv_rsnn64,9,0.508,0.534,-0.026,3,6,False
+gated unit against the spiking layer behind the front end,conv_gru64,conv_rsnn64,9,0.498,0.534,-0.035,3,6,False
+gated unit against the plain ELU unit behind the front end,conv_lstm64,conv_rnn64,9,0.508,0.449,0.058,6,3,False
+gated unit against the plain ELU unit behind the front end,conv_gru64,conv_rnn64,9,0.498,0.449,0.049,4,5,False
+against EEGNet (reference only),conv_lstm64,EEGNet (reference),9,0.508,0.623,-0.115,1,8,False
+against EEGNet (reference only),conv_gru64,EEGNet (reference),9,0.498,0.623,-0.125,1,8,False
+against EEGNet (reference only),raw_lstm64,EEGNet (reference),9,0.46,0.623,-0.163,0,9,False
+last-step readout against the mean,raw_lstm64_last,raw_lstm64,9,0.31,0.46,-0.149,2,7,True
+last-step readout against the mean,conv_lstm64_last,conv_lstm64,9,0.427,0.508,-0.08,2,7,True
+spiking gated unit against its non-spiking unit,raw_slstm17,raw_lstm17,9,0.529,0.42,0.109,7,0,True
+spiking gated unit against its non-spiking unit,raw_sgru17,raw_gru17,9,0.464,0.421,0.042,6,1,False
+spiking gated unit against its non-spiking unit,raw_slstm64,raw_lstm64,9,0.519,0.46,0.059,6,3,False
+spiking gated unit against its non-spiking unit,raw_sgru64,raw_gru64,9,0.502,0.51,-0.008,4,5,False
+spiking gated unit against its non-spiking unit,conv_slstm17,conv_lstm17,9,0.508,0.521,-0.013,3,5,False
+spiking gated unit against its non-spiking unit,conv_sgru17,conv_gru17,9,0.498,0.525,-0.027,4,3,False
+spiking gated unit against its non-spiking unit,conv_slstm64,conv_lstm64,9,0.511,0.508,0.004,4,4,False
+spiking gated unit against its non-spiking unit,conv_sgru64,conv_gru64,9,0.492,0.498,-0.006,5,2,False
+spiking gated unit against the RSNN layer,raw_slstm17,base17,9,0.529,0.42,0.109,8,1,True
+spiking gated unit against the RSNN layer,raw_sgru17,base17,9,0.464,0.42,0.044,7,2,True
+spiking gated unit against the RSNN layer,conv_slstm17,conv_rsnn17,9,0.508,0.527,-0.019,4,5,False
+spiking gated unit against the RSNN layer,conv_sgru17,conv_rsnn17,9,0.498,0.527,-0.029,4,5,False
+spiking gated unit against the RSNN layer,conv_slstm64,conv_rsnn64,9,0.511,0.534,-0.022,4,5,False
+spiking gated unit against the RSNN layer,conv_sgru64,conv_rsnn64,9,0.492,0.534,-0.041,2,7,False

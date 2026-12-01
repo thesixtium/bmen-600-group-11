@@ -1,0 +1,9 @@
+arm,folds,median_rate_at_init,silent_at_init,median_rate_after,silent_after,saturated_after,threshold_after
+raw_slstm17,9,0.305,0.02,0.064,0.065,0.0,0.301
+raw_sgru17,9,0.431,0.0,0.253,0.0,0.118,0.153
+raw_slstm64,9,0.176,0.04,0.062,0.078,0.0,0.249
+raw_sgru64,9,0.396,0.002,0.277,0.003,0.073,0.135
+conv_slstm17,9,0.017,0.549,0.095,0.039,0.039,0.194
+conv_sgru17,9,0.332,0.399,0.198,0.039,0.111,0.177
+conv_slstm64,9,0.0,0.837,0.085,0.057,0.038,0.173
+conv_sgru64,9,0.008,0.509,0.174,0.09,0.089,0.119

@@ -1,0 +1,9 @@
+arm,jobs,subjects,trainable_params,accuracy_kept_mean,accuracy_kept_sd_over_subjects,accuracy_last_epoch_mean,accuracy_last_epoch_sd_over_subjects,kappa_kept_mean,kappa_kept_sd_over_subjects,macro_f1_kept_mean,macro_f1_kept_sd_over_subjects,accuracy_before_finetuning_288_mean,accuracy_before_finetuning_288_sd_over_subjects
+raw_lstm64,90,9,22788,0.4743,0.14,0.4291,0.1311,0.2996,0.1861,0.4431,0.1496,0.3095,0.0698
+raw_gru64,90,9,17156,0.4889,0.1444,0.4598,0.144,0.3187,0.1923,0.462,0.15,0.3296,0.075
+conv_lstm64,90,9,19532,0.5502,0.1692,0.5169,0.1628,0.4003,0.2256,0.5177,0.1879,0.3736,0.1115
+conv_gru64,90,9,14796,0.5324,0.1862,0.4981,0.1721,0.3762,0.2486,0.4917,0.2096,0.3874,0.1206
+raw_slstm64,90,9,22789,0.5034,0.1663,0.4998,0.1665,0.3384,0.2211,0.4821,0.1628,0.345,0.1138
+raw_sgru64,90,9,17157,0.5061,0.1523,0.4757,0.1469,0.3417,0.2027,0.4858,0.1587,0.3377,0.0809
+conv_slstm64,90,9,19533,0.5046,0.1651,0.4843,0.1688,0.3401,0.2198,0.4668,0.1772,0.3799,0.1148
+conv_sgru64,90,9,14797,0.5307,0.1788,0.496,0.1685,0.374,0.2386,0.4888,0.1974,0.3785,0.1174

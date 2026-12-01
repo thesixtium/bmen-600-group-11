@@ -1,0 +1,9 @@
+[raw_slstm64_s8_r6] pretraining
+  pretrain epoch 100/500 | val_loss 1.3276 val_acc 0.341 | elapsed 516s
+  pretrain epoch 200/500 | val_loss 1.3251 val_acc 0.363 | elapsed 1031s
+  pretrain epoch 300/500 | val_loss 1.3299 val_acc 0.367 | elapsed 1547s
+  pretrain epoch 400/500 | val_loss 1.3262 val_acc 0.395 | elapsed 2062s
+  pretrain epoch 500/500 | val_loss 1.3347 val_acc 0.380 | elapsed 2578s
+[raw_slstm64_s8_r6] fine-tuning
+  finetune epoch 100/100 | val_loss 0.7543 val_acc 0.810 | elapsed 78s
+{"job": "raw_slstm64_s8_r6", "ft_ft_val": 0.8103448275862069, "kappa": 0.747, "kept_epoch": {"pretrain": 170, "finetune": 100}, "seconds": 2665.6}
