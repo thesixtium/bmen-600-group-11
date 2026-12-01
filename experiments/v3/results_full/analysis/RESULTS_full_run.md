@@ -32,13 +32,13 @@
 
 | Question | First − second | Outcome | Mean difference | Median difference (95 % CI) | Subjects higher: first / second | p (exact) | p (Holm) |
 |---|---|---|---|---|---|---|---|
-| spiking form of the LSTM on raw EEG | `raw_slstm64` − `raw_lstm64` | accuracy kept | +0.029 | +0.033 (-0.022 to +0.095) | 6 / 3 | 0.09766 | 0.39064 |
+| spiking form of the LSTM on raw EEG | `raw_slstm64` − `raw_lstm64` | accuracy kept | +0.029 | +0.033 (-0.022 to +0.095) | 6 / 3 | 0.12891 | 0.39064 |
 | spiking form of the LSTM on raw EEG | `raw_slstm64` − `raw_lstm64` | accuracy last epoch | +0.071 | +0.074 (+0.019 to +0.135) | 8 / 1 | 0.01172 | 0.0586 |
 | spiking form of the GRU on raw EEG | `raw_sgru64` − `raw_gru64` | accuracy kept | +0.017 | +0.009 (-0.007 to +0.064) | 6 / 3 | 0.25 | 0.5 |
 | spiking form of the GRU on raw EEG | `raw_sgru64` − `raw_gru64` | accuracy last epoch | +0.016 | +0.005 (-0.010 to +0.062) | 6 / 3 | 0.35938 | 0.81248 |
 | spiking form of the LSTM behind the front end | `conv_slstm64` − `conv_lstm64` | accuracy kept | -0.046 | -0.022 (-0.131 to +0.000) | 0 / 7 | 0.01562 | 0.0781 |
 | spiking form of the LSTM behind the front end | `conv_slstm64` − `conv_lstm64` | accuracy last epoch | -0.033 | -0.022 (-0.126 to +0.015) | 3 / 6 | 0.20312 | 0.81248 |
-| spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy kept | -0.002 | -0.005 (-0.024 to +0.021) | 4 / 5 | 0.73438 | 0.73438 |
+| spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy kept | -0.002 | -0.005 (-0.024 to +0.021) | 4 / 5 | 0.82031 | 0.82031 |
 | spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy last epoch | -0.002 | -0.009 (-0.021 to +0.017) | 4 / 5 | 0.82031 | 0.82031 |
 | front end for the LSTM | `conv_lstm64` − `raw_lstm64` | accuracy kept | +0.076 | +0.072 (+0.036 to +0.121) | 9 / 0 | 0.00391 | 0.02346 |
 | front end for the LSTM | `conv_lstm64` − `raw_lstm64` | accuracy last epoch | +0.088 | +0.083 (+0.041 to +0.126) | 9 / 0 | 0.00391 | 0.02346 |

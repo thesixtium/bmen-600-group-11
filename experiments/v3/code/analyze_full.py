@@ -4,6 +4,11 @@ Subject is the unit: the repeats of a subject are averaged, which gives up to 9 
 Writes into <dir>/analysis/: coverage.csv, summary.csv, per_subject.csv, comparisons.csv, checks.csv, run_record.csv
 and RESULTS_full_run.md. Reads only the per-job records; no model is loaded and nothing is trained.
 
+Exact arithmetic for the tests (correction of 30 November 2026, PROTOCOL_full_run.md section 8): accuracy on the 58
+validation trials is a count of correct trials, so the subject values used for the signed-rank test are exact fractions.
+With floating-point means, equal counts can differ in the last bit; a zero difference or a tie was then ranked as noise.
+A fold counts as above chance from 21 of 58 correct trials (P(X >= 21) = 0.038), not from 22.
+
     python analyze_full.py                 (results_full/)
     python analyze_full.py --dir results   (logic test on the screen results: repeat 0 only)
 """
@@ -11,6 +16,7 @@ import argparse
 import csv
 import hashlib
 import json
+from fractions import Fraction
 from pathlib import Path
 from statistics import mean, median, stdev
 
@@ -28,7 +34,8 @@ OUTCOMES = {"accuracy_kept": lambda r: r["ft_ft_val"],
             "kappa_kept": lambda r: r.get("metrics", {}).get("finetuned_kept", {}).get("ft_val", {}).get("kappa"),
             "macro_f1_kept": lambda r: r.get("metrics", {}).get("finetuned_kept", {}).get("ft_val", {}).get("macro_f1"),
             "accuracy_before_finetuning_288": lambda r: r["pre_target_s1"]}
-CHANCE_58 = 21 / 58  # binomial threshold, 58 trials, p = 0.25, alpha 0.05
+CHANCE_HITS_58 = 21  # smallest count above chance: 58 trials, p = 0.25, alpha 0.05, P(X >= 21) = 0.038
+EXACT = ("accuracy_kept", "accuracy_last_epoch")  # outcomes that are counts of 58 trials per fold
 
 
 def holm(pvals):
@@ -63,12 +70,12 @@ def main() -> None:
     failed = sorted(p.stem for p in (D / "failed").glob("*.json")) if (D / "failed").exists() else []
 
     # ---- coverage and per-subject values
-    coverage, per_subject, subj = [], [], {}
+    coverage, per_subject, subj, exact = [], [], {}, {}
     for arm in ARMS:
         recs = jobs[arm]
         coverage.append({"arm": arm, "jobs_done": len(recs), "jobs_planned": 90, "subjects_with_all_repeats": sum(
             sum(1 for (t, _) in recs if t == s) == 10 for s in range(1, 10)), "failed": sum(x.startswith(arm + "_s") for x in failed)})
-        subj[arm] = {}
+        subj[arm], exact[arm] = {}, {}
         for name, get in OUTCOMES.items():
             by = {}
             for (t, _), r in recs.items():
@@ -76,11 +83,13 @@ def main() -> None:
                 if v is not None:
                     by.setdefault(t, []).append(v)
             subj[arm][name] = {t: mean(v) for t, v in by.items()}
+            if name in EXACT:  # v = correct / 58 per fold, so round(v * 58) is the count
+                exact[arm][name] = {t: Fraction(sum(round(x * 58) for x in v), 58 * len(v)) for t, v in by.items()}
             if name == "accuracy_kept":
                 for t, v in sorted(by.items()):
                     per_subject.append({"arm": arm, "subject": t, "repeats": len(v), "mean": round(mean(v), 4),
                                         "sd_over_repeats": round(stdev(v), 4) if len(v) > 1 else "", "min": round(min(v), 4), "max": round(max(v), 4),
-                                        "repeats_above_chance_0.362": sum(x > CHANCE_58 for x in v)})
+                                        "repeats_above_chance_0.362": sum(round(x * 58) >= CHANCE_HITS_58 for x in v)})
 
     # ---- summary: mean and SD over subjects
     summary = []
@@ -104,7 +113,7 @@ def main() -> None:
             common = sorted(set(sx) & set(sy))
             if len(common) < 2:
                 continue
-            d = np.array([sx[t] - sy[t] for t in common])
+            d = np.array([float(exact[x][outcome][t] - exact[y][outcome][t]) for t in common])  # exact zeros and ties
             p = float(wilcoxon(d, method="exact").pvalue) if np.any(d != 0) else 1.0
             boot = np.median(rng.choice(d, size=(10_000, len(d)), replace=True), axis=1)
             comps.append({"question": question, "first": x, "second": y, "outcome": outcome, "subjects": len(common),
