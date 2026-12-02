@@ -10,7 +10,7 @@
 | Full run (8 arms x 90 folds = 720 jobs) | Done, 0 failed. `results_full/` |
 | Protocol of the full run | `PROTOCOL_full_run.md`, fixed before the start. Section 8 lists two changes made after the start and one correction of the analysis after the run |
 | Analysis | `results_full/analysis/RESULTS_full_run.md` and its CSV files |
-| Correction of 30 November 2026 | The analysis was corrected after the run: two p-values changed (0.098 to 0.129 and 0.734 to 0.820), the counts of folds above chance rose by 2 to 6 per arm, and one label-shuffle value at exactly 21 of 58 is now counted as above chance. No conclusion changed and nothing was retrained. See the note under the comparison table in section 1 and `PROTOCOL_full_run.md` sections 6.1 and 8 |
+| Correction of 30 November 2026 | The analysis was corrected after the run: five exact p-values and five Holm values changed, all in comparisons that are not significant before or after (for example 0.098 to 0.125 and 0.734 to 0.758); the counts of folds above chance rose by 2 to 6 per arm; and one label-shuffle value at exactly 21 of 58 is now counted as above chance. No conclusion changed and nothing was retrained. See the note under the comparison table in section 1 and `PROTOCOL_full_run.md` sections 6.1 and 8 |
 | Plan status | `[DEVIATION: LSTM, GRU and their spiking forms are not in the submitted research plan. Exploratory]` |
 | Open | `[TBD: second run of one job per arm, protocol section 6]`. `[TBD: the RSNN and EEGNet on the same 90 folds]` |
 
@@ -33,20 +33,20 @@ Planned comparisons: exact two-sided Wilcoxon signed-rank test on the 9 subject 
 
 | Question | First − second | Outcome | Mean difference | Subjects higher: first / second | p (exact) | p (Holm) |
 |---|---|---|---|---|---|---|
-| spiking form of the LSTM on raw EEG | `raw_slstm64` − `raw_lstm64` | accuracy kept | +0.029 | 6 / 3 | 0.12891 | 0.39064 |
+| spiking form of the LSTM on raw EEG | `raw_slstm64` − `raw_lstm64` | accuracy kept | +0.029 | 6 / 3 | 0.125 | 0.39064 |
 | spiking form of the LSTM on raw EEG | `raw_slstm64` − `raw_lstm64` | accuracy last epoch | +0.071 | 8 / 1 | 0.01172 | 0.0586 |
 | spiking form of the GRU on raw EEG | `raw_sgru64` − `raw_gru64` | accuracy kept | +0.017 | 6 / 3 | 0.25 | 0.5 |
-| spiking form of the GRU on raw EEG | `raw_sgru64` − `raw_gru64` | accuracy last epoch | +0.016 | 6 / 3 | 0.35938 | 0.81248 |
+| spiking form of the GRU on raw EEG | `raw_sgru64` − `raw_gru64` | accuracy last epoch | +0.016 | 6 / 3 | 0.35938 | 0.71876 |
 | spiking form of the LSTM behind the front end | `conv_slstm64` − `conv_lstm64` | accuracy kept | -0.046 | 0 / 7 | 0.01562 | 0.0781 |
-| spiking form of the LSTM behind the front end | `conv_slstm64` − `conv_lstm64` | accuracy last epoch | -0.033 | 3 / 6 | 0.20312 | 0.81248 |
-| spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy kept | -0.002 | 4 / 5 | 0.82031 | 0.82031 |
-| spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy last epoch | -0.002 | 4 / 5 | 0.82031 | 0.82031 |
+| spiking form of the LSTM behind the front end | `conv_slstm64` − `conv_lstm64` | accuracy last epoch | -0.033 | 3 / 6 | 0.17188 | 0.68752 |
+| spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy kept | -0.002 | 4 / 5 | 0.75781 | 0.75781 |
+| spiking form of the GRU behind the front end | `conv_sgru64` − `conv_gru64` | accuracy last epoch | -0.002 | 4 / 5 | 0.75781 | 0.75781 |
 | front end for the LSTM | `conv_lstm64` − `raw_lstm64` | accuracy kept | +0.076 | 9 / 0 | 0.00391 | 0.02346 |
 | front end for the LSTM | `conv_lstm64` − `raw_lstm64` | accuracy last epoch | +0.088 | 9 / 0 | 0.00391 | 0.02346 |
 | front end for the GRU | `conv_gru64` − `raw_gru64` | accuracy kept | +0.043 | 6 / 3 | 0.09766 | 0.39064 |
-| front end for the GRU | `conv_gru64` − `raw_gru64` | accuracy last epoch | +0.038 | 5 / 4 | 0.20312 | 0.81248 |
+| front end for the GRU | `conv_gru64` − `raw_gru64` | accuracy last epoch | +0.038 | 5 / 4 | 0.17188 | 0.68752 |
 
-Correction of 30 November 2026: two p-values of the kept-model outcome changed after the first version of this table (spiking LSTM on raw EEG 0.09766 to 0.12891, Holm value unchanged; spiking GRU behind the front end 0.73438 to 0.82031, exact and Holm). The first analysis took differences of floating-point means, in which two subjects with the same number of correct trials can differ in the last digit, so two tied differences were ranked as if one were larger. `code/analyze_full.py` now uses the counts of correct trials, and it counts a fold as above chance from 21 of 58 correct trials (`results_full/analysis/per_subject.csv`). No training was repeated, no job record changed and no conclusion changed. Details: `PROTOCOL_full_run.md` sections 6.1 and 8. `logs/full_analysis.txt` is the log of the first analysis and keeps the two old values.
+Correction of 30 November 2026: five exact p-values and five Holm values of this table changed after its first version, all in comparisons that are not significant before or after. Kept model: spiking LSTM on raw EEG 0.09766 to 0.125; spiking GRU behind the front end 0.73438 to 0.75781 (exact and Holm). Last-epoch model: spiking LSTM behind the front end 0.20312 to 0.17188 (Holm 0.81248 to 0.68752); spiking GRU behind the front end 0.82031 to 0.75781 (exact and Holm); front end for the GRU 0.20312 to 0.17188 (Holm 0.81248 to 0.68752); spiking GRU on raw EEG, Holm only, 0.81248 to 0.71876. The first analysis had two faults. It took differences of floating-point means, in which two subjects with the same number of correct trials can differ in the last digit. And it used `scipy.stats.wilcoxon(method="exact")`, whose null distribution assumes that no two differences are equal; 7 of the 12 comparisons have equal differences. `code/analyze_full.py` now uses the counts of correct trials and compares the statistic with all sign assignments, which is exact also with ties. It also counts a fold as above chance from 21 of 58 correct trials (`results_full/analysis/per_subject.csv`). No training was repeated, no job record changed, and no mean, median, confidence interval or conclusion changed. Details: `PROTOCOL_full_run.md` sections 6.1 and 8. `logs/full_analysis.txt` is the log of the first analysis and keeps the old values.
 
 Significant after correction: front end for the LSTM (accuracy kept); front end for the LSTM (accuracy last epoch). With 9 subjects the smallest possible Holm-corrected p-value is 0.023. A non-significant result is not evidence of no difference. The full table with medians and bootstrap 95 % confidence intervals is in `results_full/analysis/`.
 

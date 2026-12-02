@@ -1,0 +1,22 @@
+check,arm,result,pass
+split audit of every fold before the run (exit 0) and fold equal to v1,all,90 of 90,True
+equals the 9-fold screen (3 accuracies and both kept epochs) on every fold the screen ran,frozen_rsnn64,"27 equal, 0 different, 0 without a screen record, of 27 due",True
+no non-finite loss,frozen_rsnn64,0 of 90; largest loss of any epoch 4.022,True
+fold equal to the fold of the EEGNet checkpoint,frozen_rsnn64,90 of 90,True
+the v1 EEGNet gives its logged validation loss on the job's data (difference below 0.0001),frozen_rsnn64,"90 of 90 checked, largest difference 3.2e-07",True
+"no trial shared between two splits, compared by trial values",frozen_rsnn64,90 of 90,True
+split manifest of the job equals the manifest that was audited before the run,frozen_rsnn64,90 of 90,True
+"identical training code (SHA-256 of all code files), all of it committed",frozen_rsnn64,"1 code version(s), 0 jobs with uncommitted code",True
+spiking layer neither silent nor saturated after fine-tuning,frozen_rsnn64,"median rate 0.311, silent 2.2%, above 0.5 11.2%",True
+second run of frozen_rsnn64_s5_r5 is identical,frozen_rsnn64,"predictions file identical, history identical",True
+equals the 9-fold screen (3 accuracies and both kept epochs) on every fold the screen ran,frozen_rnn64,"9 equal, 0 different, 0 without a screen record, of 9 due",True
+no non-finite loss,frozen_rnn64,0 of 90; largest loss of any epoch 94.853,True
+fold equal to the fold of the EEGNet checkpoint,frozen_rnn64,90 of 90,True
+the v1 EEGNet gives its logged validation loss on the job's data (difference below 0.0001),frozen_rnn64,"90 of 90 checked, largest difference 3.2e-07",True
+"no trial shared between two splits, compared by trial values",frozen_rnn64,90 of 90,True
+split manifest of the job equals the manifest that was audited before the run,frozen_rnn64,90 of 90,True
+"identical training code (SHA-256 of all code files), all of it committed",frozen_rnn64,"1 code version(s), 0 jobs with uncommitted code",True
+second run of frozen_rnn64_s5_r5 is identical,frozen_rnn64,"predictions file identical, history identical",True
+identical code across both arms,all,1 code version(s),True
+every started job has a result,all,0 failed without a result; 0 failed once and completed on a later pass,True
+result files unchanged since SHA256SUMS was written,all,"731 files listed, 0 changed, 0 not present here",True

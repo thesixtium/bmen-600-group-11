@@ -1,0 +1,58 @@
+<svg viewBox="0 0 860 377" role="img" aria-label="Kept-model session-1 validation accuracy of every model that has a score on the same 90 folds: EEGNet, the two frozen-stage arms and the eight version 3 arms" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif"><rect width="860" height="377" fill="#ffffff"/>
+<g font-size="12">
+<line x1="300.0" y1="18.0" x2="300.0" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="300.0" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.2</text>
+<line x1="371.4" y1="18.0" x2="371.4" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="371.4" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.3</text>
+<line x1="442.9" y1="18.0" x2="442.9" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="442.9" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.4</text>
+<line x1="514.3" y1="18.0" x2="514.3" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="514.3" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.5</text>
+<line x1="585.7" y1="18.0" x2="585.7" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="585.7" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.6</text>
+<line x1="657.1" y1="18.0" x2="657.1" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="657.1" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.7</text>
+<line x1="728.6" y1="18.0" x2="728.6" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="728.6" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.8</text>
+<line x1="800.0" y1="18.0" x2="800.0" y2="333.0" stroke="#d8dee6" stroke-width="1.0"/><text x="800.0" y="349.0" text-anchor="middle" font-size="11" style="fill:#5a6475">0.9</text>
+<line x1="415.8" y1="18.0" x2="415.8" y2="333.0" stroke="#c0362f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="8.0" y1="106.0" x2="852.0" y2="106.0" stroke="#d8dee6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="10.0" y="42.0" font-weight="600" style="fill:#1b2230">EEGNet (saved v1 model)</text>
+<line x1="499.4" y1="38.0" x2="715.8" y2="38.0" stroke="#2a78d6" stroke-width="1.6"/><line x1="499.4" y1="34.0" x2="499.4" y2="42.0" stroke="#2a78d6" stroke-width="1.6"/><line x1="715.8" y1="34.0" x2="715.8" y2="42.0" stroke="#2a78d6" stroke-width="1.6"/>
+<circle cx="607.6" cy="38.0" r="5.2" fill="#2a78d6"><title>EEGNet (saved v1 model): 0.631 ± 0.151</title></circle>
+<text x="810.0" y="42.0" font-size="11.5" style="fill:#1b2230">0.631</text>
+<text x="10.0" y="69.0" font-weight="600" style="fill:#1b2230">Frozen EEGNet stage + 64 ELU units</text>
+<line x1="491.6" y1="65.0" x2="728.2" y2="65.0" stroke="#6250d6" stroke-width="1.6"/><line x1="491.6" y1="61.0" x2="491.6" y2="69.0" stroke="#6250d6" stroke-width="1.6"/><line x1="728.2" y1="61.0" x2="728.2" y2="69.0" stroke="#6250d6" stroke-width="1.6"/>
+<circle cx="609.9" cy="65.0" r="5.2" fill="#6250d6"><title>Frozen EEGNet stage + 64 ELU units: 0.634 ± 0.166</title></circle>
+<text x="810.0" y="69.0" font-size="11.5" style="fill:#1b2230">0.634</text>
+<text x="10.0" y="96.0" font-weight="600" style="fill:#1b2230">Frozen EEGNet stage + 64 LIF neurons</text>
+<line x1="481.0" y1="92.0" x2="732.6" y2="92.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="481.0" y1="88.0" x2="481.0" y2="96.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="732.6" y1="88.0" x2="732.6" y2="96.0" stroke="#1baf7a" stroke-width="1.6"/>
+<circle cx="606.8" cy="92.0" r="5.2" fill="#1baf7a"><title>Frozen EEGNet stage + 64 LIF neurons: 0.630 ± 0.176</title></circle>
+<text x="810.0" y="96.0" font-size="11.5" style="fill:#1b2230">0.630</text>
+<text x="10.0" y="123.0" style="fill:#1b2230">Trained front end + LSTM</text>
+<line x1="429.3" y1="119.0" x2="671.0" y2="119.0" stroke="#6250d6" stroke-width="1.6"/><line x1="429.3" y1="115.0" x2="429.3" y2="123.0" stroke="#6250d6" stroke-width="1.6"/><line x1="671.0" y1="115.0" x2="671.0" y2="123.0" stroke="#6250d6" stroke-width="1.6"/>
+<circle cx="550.1" cy="119.0" r="5.2" fill="#6250d6"><title>Trained front end + LSTM: 0.550 ± 0.169</title></circle>
+<text x="810.0" y="123.0" font-size="11.5" style="fill:#1b2230">0.550</text>
+<text x="10.0" y="150.0" style="fill:#1b2230">Trained front end + GRU</text>
+<line x1="404.4" y1="146.0" x2="670.4" y2="146.0" stroke="#6250d6" stroke-width="1.6"/><line x1="404.4" y1="142.0" x2="404.4" y2="150.0" stroke="#6250d6" stroke-width="1.6"/><line x1="670.4" y1="142.0" x2="670.4" y2="150.0" stroke="#6250d6" stroke-width="1.6"/>
+<circle cx="537.4" cy="146.0" r="5.2" fill="#6250d6"><title>Trained front end + GRU: 0.532 ± 0.186</title></circle>
+<text x="810.0" y="150.0" font-size="11.5" style="fill:#1b2230">0.532</text>
+<text x="10.0" y="177.0" style="fill:#1b2230">Trained front end + spiking GRU</text>
+<line x1="408.5" y1="173.0" x2="663.9" y2="173.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="408.5" y1="169.0" x2="408.5" y2="177.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="663.9" y1="169.0" x2="663.9" y2="177.0" stroke="#1baf7a" stroke-width="1.6"/>
+<circle cx="536.2" cy="173.0" r="5.2" fill="#1baf7a"><title>Trained front end + spiking GRU: 0.531 ± 0.179</title></circle>
+<text x="810.0" y="177.0" font-size="11.5" style="fill:#1b2230">0.531</text>
+<text x="10.0" y="204.0" style="fill:#1b2230">Spiking GRU, raw EEG</text>
+<line x1="409.9" y1="200.0" x2="627.4" y2="200.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="409.9" y1="196.0" x2="409.9" y2="204.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="627.4" y1="196.0" x2="627.4" y2="204.0" stroke="#1baf7a" stroke-width="1.6"/>
+<circle cx="518.7" cy="200.0" r="5.2" fill="#1baf7a"><title>Spiking GRU, raw EEG: 0.506 ± 0.152</title></circle>
+<text x="810.0" y="204.0" font-size="11.5" style="fill:#1b2230">0.506</text>
+<text x="10.0" y="231.0" style="fill:#1b2230">Trained front end + spiking LSTM</text>
+<line x1="399.7" y1="227.0" x2="635.5" y2="227.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="399.7" y1="223.0" x2="399.7" y2="231.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="635.5" y1="223.0" x2="635.5" y2="231.0" stroke="#1baf7a" stroke-width="1.6"/>
+<circle cx="517.6" cy="227.0" r="5.2" fill="#1baf7a"><title>Trained front end + spiking LSTM: 0.505 ± 0.165</title></circle>
+<text x="810.0" y="231.0" font-size="11.5" style="fill:#1b2230">0.505</text>
+<text x="10.0" y="258.0" style="fill:#1b2230">Spiking LSTM, raw EEG</text>
+<line x1="398.0" y1="254.0" x2="635.5" y2="254.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="398.0" y1="250.0" x2="398.0" y2="258.0" stroke="#1baf7a" stroke-width="1.6"/><line x1="635.5" y1="250.0" x2="635.5" y2="258.0" stroke="#1baf7a" stroke-width="1.6"/>
+<circle cx="516.7" cy="254.0" r="5.2" fill="#1baf7a"><title>Spiking LSTM, raw EEG: 0.503 ± 0.166</title></circle>
+<text x="810.0" y="258.0" font-size="11.5" style="fill:#1b2230">0.503</text>
+<text x="10.0" y="285.0" style="fill:#1b2230">GRU, raw EEG</text>
+<line x1="403.2" y1="281.0" x2="609.5" y2="281.0" stroke="#6250d6" stroke-width="1.6"/><line x1="403.2" y1="277.0" x2="403.2" y2="285.0" stroke="#6250d6" stroke-width="1.6"/><line x1="609.5" y1="277.0" x2="609.5" y2="285.0" stroke="#6250d6" stroke-width="1.6"/>
+<circle cx="506.3" cy="281.0" r="5.2" fill="#6250d6"><title>GRU, raw EEG: 0.489 ± 0.144</title></circle>
+<text x="810.0" y="285.0" font-size="11.5" style="fill:#1b2230">0.489</text>
+<text x="10.0" y="312.0" style="fill:#1b2230">LSTM, raw EEG</text>
+<line x1="395.9" y1="308.0" x2="596.0" y2="308.0" stroke="#6250d6" stroke-width="1.6"/><line x1="395.9" y1="304.0" x2="395.9" y2="312.0" stroke="#6250d6" stroke-width="1.6"/><line x1="596.0" y1="304.0" x2="596.0" y2="312.0" stroke="#6250d6" stroke-width="1.6"/>
+<circle cx="495.9" cy="308.0" r="5.2" fill="#6250d6"><title>LSTM, raw EEG: 0.474 ± 0.140</title></circle>
+<text x="810.0" y="312.0" font-size="11.5" style="fill:#1b2230">0.474</text>
+<text x="550.0" y="369.0" text-anchor="middle" style="fill:#5a6475">Session-1 validation accuracy, kept model (mean of 9 subjects, bar = ± 1 SD)</text>
+</g></svg>

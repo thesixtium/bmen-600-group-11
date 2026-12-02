@@ -7,7 +7,9 @@ and RESULTS_full_run.md. Reads only the per-job records; no model is loaded and 
 Exact arithmetic for the tests (correction of 30 November 2026, PROTOCOL_full_run.md section 8): accuracy on the 58
 validation trials is a count of correct trials, so the subject values used for the signed-rank test are exact fractions.
 With floating-point means, equal counts can differ in the last bit; a zero difference or a tie was then ranked as noise.
-A fold counts as above chance from 21 of 58 correct trials (P(X >= 21) = 0.038), not from 22.
+The p-value is computed by full enumeration of the sign assignments (signed_rank_exact), which stays exact when two
+differences are tied; SciPy's method="exact" does not. A fold counts as above chance from 21 of 58 correct trials
+(P(X >= 21) = 0.038), not from 22.
 
     python analyze_full.py                 (results_full/)
     python analyze_full.py --dir results   (logic test on the screen results: repeat 0 only)
@@ -21,7 +23,6 @@ from pathlib import Path
 from statistics import mean, median, stdev
 
 import numpy as np
-from scipy.stats import wilcoxon
 
 V3 = Path(__file__).resolve().parents[1]  # experiments/v3/
 ARMS = ["raw_lstm64", "raw_gru64", "conv_lstm64", "conv_gru64", "raw_slstm64", "raw_sgru64", "conv_slstm64", "conv_sgru64"]
@@ -36,6 +37,32 @@ OUTCOMES = {"accuracy_kept": lambda r: r["ft_ft_val"],
             "accuracy_before_finetuning_288": lambda r: r["pre_target_s1"]}
 CHANCE_HITS_58 = 21  # smallest count above chance: 58 trials, p = 0.25, alpha 0.05, P(X >= 21) = 0.038
 EXACT = ("accuracy_kept", "accuracy_last_epoch")  # outcomes that are counts of 58 trials per fold
+
+
+def signed_rank_exact(diffs) -> float:
+    """Exact two-sided p-value of the Wilcoxon signed-rank test by full enumeration. Zero differences are left out
+    (Wilcoxon's rule), tied absolute differences get the mean of their ranks, and the statistic is compared with all
+    2^n sign assignments (n <= 9, so at most 512). `diffs` must be exact numbers (fractions), so that zeros and ties
+    are exact. scipy.stats.wilcoxon(method="exact") is NOT used: it takes the null distribution for data without
+    ties, which gives a different p-value as soon as two absolute differences are equal."""
+    d = [v for v in diffs if v != 0]
+    n = len(d)
+    if n == 0:
+        return 1.0
+    a = sorted(abs(v) for v in d)
+    rank2, i = {}, 0  # twice the rank, so that mean ranks stay integers
+    while i < n:
+        j = i
+        while j < n and a[j] == a[i]:
+            j += 1
+        rank2[a[i]] = i + 1 + j  # twice the mean of the ranks i+1 .. j
+        i = j
+    r = [rank2[abs(v)] for v in d]
+    total = sum(r)
+    w_plus = sum(x for x, v in zip(r, d) if v > 0)
+    observed = min(w_plus, total - w_plus)
+    sums = (sum(r[k] for k in range(n) if mask >> k & 1) for mask in range(1 << n))
+    return sum(min(s, total - s) <= observed for s in sums) / (1 << n)
 
 
 def holm(pvals):
@@ -113,8 +140,9 @@ def main() -> None:
             common = sorted(set(sx) & set(sy))
             if len(common) < 2:
                 continue
-            d = np.array([float(exact[x][outcome][t] - exact[y][outcome][t]) for t in common])  # exact zeros and ties
-            p = float(wilcoxon(d, method="exact").pvalue) if np.any(d != 0) else 1.0
+            dx = [exact[x][outcome][t] - exact[y][outcome][t] for t in common]  # fractions: exact zeros and ties
+            d = np.array([float(v) for v in dx])
+            p = signed_rank_exact(dx)
             boot = np.median(rng.choice(d, size=(10_000, len(d)), replace=True), axis=1)
             comps.append({"question": question, "first": x, "second": y, "outcome": outcome, "subjects": len(common),
                           "complete": len(common) == 9 and all(len(jobs[m]) == 90 for m in (x, y)),

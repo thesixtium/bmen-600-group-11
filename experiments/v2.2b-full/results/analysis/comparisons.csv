@@ -1,0 +1,5 @@
+question,family,first,second,subjects,folds_paired,complete,mean_difference,median_difference,ci95_median_low,ci95_median_high,first_higher,second_higher,zero_differences,tied_absolute_differences,p_exact,p_holm_over_2
+recurrent spiking layer on EEGNet features against EEGNet,kept,frozen_rsnn64 (kept),EEGNet reference (kept),9,90,True,-0.0011,0.0017,-0.0362,0.0207,5,4,0,True,1.0,1.0
+recurrent spiking layer on EEGNet features against EEGNet,last_epoch,frozen_rsnn64 (last_epoch),EEGNet reference (kept),9,90,True,-0.0224,-0.0259,-0.0448,-0.0052,1,8,0,True,0.04297,0.08594
+spiking against non-spiking recurrent layer,kept,frozen_rsnn64 (kept),frozen_rnn64 (kept),9,90,True,-0.0044,0.0,-0.0241,0.0069,4,4,1,True,0.74219,1.0
+spiking against non-spiking recurrent layer,last_epoch,frozen_rsnn64 (last_epoch),frozen_rnn64 (last_epoch),9,90,True,0.0015,0.0086,-0.019,0.0172,6,3,0,False,0.82031,0.82031

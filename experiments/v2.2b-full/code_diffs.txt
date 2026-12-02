@@ -1,0 +1,90 @@
+--- original full_run_frozen.py (as run)
++++ experiments/v2.2b-full/code/full_run_frozen.py
+@@ -8 +8 @@
+-Model classes: FrozenFrontNet of ../<workspace folder of v2.x>/screen_v2x_frozen.py with RecurrentLIFNet / RecurrentELUNet of the
++Model classes: FrozenFrontNet of ../../v2.x/code/screen_v2x_frozen.py with RecurrentLIFNet / RecurrentELUNet of the
+@@ -10,2 +10,2 @@
+-from ../v3/full_run.py. The assembly of the job record in run() follows FR.run and is adapted to the frozen block;
+-../v3/full_run.py itself is not edited, so that it stays identical to the hashes stored in the v3 run records.
++from ../../v3/code/full_run.py. The assembly of the job record in run() follows FR.run and is adapted to the frozen block;
++../../v3/code/full_run.py itself is not edited, so that it stays identical to the hashes stored in the v3 run records.
+@@ -50,2 +50,2 @@
+-HERE = Path(__file__).resolve().parent
+-sys.path.insert(0, str(HERE.parent / "v3"))
++HERE = Path(__file__).resolve().parents[1]  # experiments/v2.2b-full/: results, logs and checks are written here
++sys.path.insert(0, str(HERE.parent / "v3" / "code"))
+@@ -57,2 +57,3 @@
+-sys.path.insert(0, str(HERE.parent / "<workspace folder of v2.x>"))
+-from screen_v2x_frozen import CKPT, FrozenFrontNet  # noqa: E402
++sys.path.insert(0, str(HERE.parent / "v2.x" / "code"))
++import screen_v2x_frozen  # noqa: E402
++from screen_v2x_frozen import FrozenFrontNet  # noqa: E402
+@@ -65 +66,3 @@
+-V1_RUN = CKPT.parents[1]  # .../20261029_141407
++V1_RUN = HERE.parent / "v1" / "results" / "20261029_141407"
++# the EEGNet checkpoints of the v1 run, at their place in this repository; screen_v2x_frozen.py reads them through its CKPT
++CKPT = screen_v2x_frozen.CKPT = V1_RUN / "checkpoints" / "ann"
+@@ -67 +70 @@
+-SKILL = <folder of the audit tool set>
++SKILL = HERE / "code" / "audit_tools"  # sanity.py and split_audit.py: not in this repository (PROVENANCE.md)
+@@ -69 +72 @@
+-# The code identity of this run: the v3 files, the files of this arm, the launcher, and the two audit-tool scripts
++# The code identity of this run: the v3 files, the files of this arm, the launcher, and the two audit-tool scripts
+@@ -71 +74 @@
+-OWN_CODE = [HERE / "full_run_frozen.py", HERE.parent / "<workspace folder of v2.x>" / "screen_v2x_frozen.py", HERE / "run_full.sh"]
++OWN_CODE = [HERE / "code" / "full_run_frozen.py", HERE.parent / "v2.x" / "code" / "screen_v2x_frozen.py", HERE / "code" / "run_full.sh"]
+@@ -76 +79 @@
+-    """FR.provenance() with two changes. The audit-tool scripts live outside the repository, so their hash keys are
++    """FR.provenance() with two changes. The audit-tool scripts live outside the repository, so their hash keys are
+@@ -79,2 +82 @@
+-    the run is therefore not flagged. Files outside this <workspace> (the v1.4 pipeline source in the main checkout) are
+-    identified by their hash only."""
++    the run is therefore not flagged. A file outside the repository is identified by its hash only."""
+@@ -82 +84 @@
+-    p["code_sha256"] = {(Path(k).name + " (audit tool set)" if "<name of the audit tool set>" in k else k): v for k, v in p["code_sha256"].items()}
++    p["code_sha256"] = {(Path(k).name + " (audit tool)" if "audit_tools" in k else k): v for k, v in p["code_sha256"].items()}
+--- original run_full.sh (as run)
++++ experiments/v2.2b-full/code/run_full.sh
+@@ -4 +4 @@
+-#   start in tmux:  tmux new -d -s v22bfull ./run_full.sh
++#   start in tmux:  tmux new -d -s v22bfull code/run_full.sh
+@@ -9,4 +9,3 @@
+-cd "$(dirname "$0")" || exit 1
+-# The Python environment is in the main checkout, which also holds the data cache (this folder may be a <workspace>).
+-MAIN=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+-export PY=${PY:-$MAIN/.venv/bin/python}
++cd "$(dirname "$0")/.." || exit 1  # experiments/v2.2b-full/
++# PY: the Python of an environment with the packages of results/PACKAGES.txt.
++export PY=${PY:-python}
+@@ -21 +20 @@
+-    "$PY" -B full_run_frozen.py prepare > logs/prepare.txt 2>&1 || { echo "prepare failed (logs/prepare.txt): no job started"; tail -2 logs/prepare.txt; exit 1; }
++    "$PY" -B code/full_run_frozen.py prepare > logs/prepare.txt 2>&1 || { echo "prepare failed (logs/prepare.txt): no job started"; tail -2 logs/prepare.txt; exit 1; }
+@@ -28 +27 @@
+-    if "$PY" -B -u full_run_frozen.py run --arm "$0" --fold "$1:$2" > "logs/full_${0}_s${1}_r${2}.txt" 2>&1; then echo "$(date "+%d %H:%M") ok   $0 s$1 r$2"
++    if "$PY" -B -u code/full_run_frozen.py run --arm "$0" --fold "$1:$2" > "logs/full_${0}_s${1}_r${2}.txt" 2>&1; then echo "$(date "+%d %H:%M") ok   $0 s$1 r$2"
+@@ -35 +34 @@
+-    "$PY" -B -u full_run_frozen.py run --arm "$a" --fold 5:5 --out results/repeat_check > "logs/repeat_${a}_s5_r5.txt" 2>&1 \
++    "$PY" -B -u code/full_run_frozen.py run --arm "$a" --fold 5:5 --out results/repeat_check > "logs/repeat_${a}_s5_r5.txt" 2>&1 \
+@@ -40,2 +39,2 @@
+-"$PY" -B full_run_frozen.py finalize || problems="$problems; finalize failed"
+-"$PY" -B analyze_frozen.py > logs/analysis.txt 2>&1 || problems="$problems; analysis failed (logs/analysis.txt)"
++"$PY" -B code/full_run_frozen.py finalize || problems="$problems; finalize failed"
++"$PY" -B code/analyze_frozen.py > logs/analysis.txt 2>&1 || problems="$problems; analysis failed (logs/analysis.txt)"
+--- original analyze_frozen.py
++++ experiments/v2.2b-full/code/analyze_frozen.py
+@@ -26,2 +26,2 @@
+-HERE = Path(__file__).resolve().parent
+-SCREEN = HERE.parent / "<workspace folder of v2.x>" / "results"
++HERE = Path(__file__).resolve().parents[1]  # experiments/v2.2b-full/: results, logs and checks are written here
++SCREEN = HERE.parent / "v2.x" / "results"
+--- original check_before_start.py
++++ experiments/v2.2b-full/code/check_before_start.py
+@@ -25 +25 @@
+-HERE = Path(__file__).resolve().parent
++HERE = Path(__file__).resolve().parents[1]  # experiments/v2.2b-full/: results, logs and checks are written here
+@@ -37 +37 @@
+-        procs = [subprocess.Popen([PY, "-B", "-u", "full_run_frozen.py", "run", "--arm", "frozen_rsnn64", "--fold", f"{t}:0",
++        procs = [subprocess.Popen([PY, "-B", "-u", "code/full_run_frozen.py", "run", "--arm", "frozen_rsnn64", "--fold", f"{t}:0",
+@@ -62 +62 @@
+-    s = json.load(open(HERE.parent / "<workspace folder of v2.x>" / "results" / "frozen_rsnn64_s1_r0.json"))
++    s = json.load(open(HERE.parent / "v2.x" / "results" / "frozen_rsnn64_s1_r0.json"))
