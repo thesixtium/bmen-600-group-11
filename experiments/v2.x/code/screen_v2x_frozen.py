@@ -33,7 +33,7 @@ from benchmark_config import EEGNET_CFG, RNN_CFG, RSNN_CFG, RSNN_TRAIN  # noqa: 
 from models import EEGNet, RecurrentELUNet, RecurrentLIFNet  # noqa: E402
 from training import fit  # noqa: E402
 
-CKPT = EXP / "v1" / "results" / "checkpoints" / "ann"  # not in the repository (size): made by the v1 run
+CKPT = EXP / "v1" / "results" / "20261029_141407" / "checkpoints" / "ann"  # EEGNet checkpoints of the v1 run
 ARMS = {"frozen_rsnn64": ("lif", 64), "frozen_rnn64": ("elu", 64)}
 
 

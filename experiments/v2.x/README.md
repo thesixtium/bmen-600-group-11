@@ -115,7 +115,7 @@ A difference of about 0.04 or less between two arms is not a finding. Only a run
 | Path | Content |
 |---|---|
 | `code/screen_v2x.py` | v2.1 and v2.2 arms: one arm on one fold |
-| `code/screen_v2x_frozen.py` | v2.2b. Needs the EEGNet checkpoints of the v1 run in `../v1/results/checkpoints/ann/` (not in the repository) |
+| `code/screen_v2x_frozen.py` | v2.2b. Needs the EEGNet checkpoints of the v1 run in `../v1/results/20261029_141407/checkpoints/ann/` |
 | `code/screen_v2x_sched.py` | v2.2c and v2.2d, with the EEGNet counterparts |
 | `code/screen_reservoir_v2x.py`, `code/reservoir.py` | v2.3 |
 | `code/run_v2x.sh`, `code/jobs.txt` | Runs every job, 3 at a time, and skips finished ones |

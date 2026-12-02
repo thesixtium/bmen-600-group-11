@@ -2,7 +2,7 @@
 # Runs the v2.x screens. Every line of jobs.txt is "<script> <arm> <target>" (repeat 0); 3 jobs at a time on one GPU.
 # A job whose result file exists is skipped, so the same command resumes. Then the reservoir screen, fold by fold.
 # Needs: the data cache of experiments/v1.5/code (python screen_common.py there), and for the frozen_* arms the
-# EEGNet checkpoints of the v1 run in experiments/v1/results/checkpoints/ann/.
+# EEGNet checkpoints of the v1 run in experiments/v1/results/20261029_141407/checkpoints/ann/.
 #   usage (from this folder):  PY=python ./run_v2x.sh
 set -uo pipefail
 cd "$(dirname "$0")"

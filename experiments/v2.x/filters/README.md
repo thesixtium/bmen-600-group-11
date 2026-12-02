@@ -25,5 +25,5 @@
 | Peak outside the input band | 18 % of the filters have their largest gain below 4 Hz. The preprocessing removes that range, so it has no effect. The table uses the peak inside 4 to 40 Hz |
 | Weights are not importance | A large spatial weight shows where a filter looks, not how much the class decision uses it. Channel amplitudes differ, and the 2 spatial filters of one temporal filter can cancel |
 | Batch normalization | It only scales each filter output, so the shape of the response is unchanged. Responses are shown relative to each filter's peak |
-| Source run | These are the EEGNet weights of the v1 run, with the same model settings as the main pipeline. Its checkpoints are not in the repository (size) |
+| Source run | These are the EEGNet weights of the v1 run, with the same model settings as the main pipeline. Its checkpoints are in `../../v1/results/20261029_141407/checkpoints/ann/` |
 | Channel order | Taken from the dataset definition in MOABB (22 EEG channels, 3 EOG channels dropped). The cached data stores no channel names |

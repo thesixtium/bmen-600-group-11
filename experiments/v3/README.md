@@ -12,7 +12,7 @@
 | Analysis | `results_full/analysis/RESULTS_full_run.md` and its CSV files |
 | Correction of 30 November 2026 | The analysis was corrected after the run: five exact p-values and five Holm values changed, all in comparisons that are not significant before or after (for example 0.098 to 0.125 and 0.734 to 0.758); the counts of folds above chance rose by 2 to 6 per arm; and one label-shuffle value at exactly 21 of 58 is now counted as above chance. No conclusion changed and nothing was retrained. See the note under the comparison table in section 1 and `PROTOCOL_full_run.md` sections 6.1 and 8 |
 | Plan status | `[DEVIATION: LSTM, GRU and their spiking forms are not in the submitted research plan. Exploratory]` |
-| Open | `[TBD: second run of one job per arm, protocol section 6]`. `[TBD: the RSNN and EEGNet on the same 90 folds]` |
+| Open | `[TBD: second run of one job per arm, protocol section 6]`. `[TBD: the RSNN on the same 90 folds]`. EEGNet has a score on these folds since the v2.2b full run (`../v2.2b-full/`): 0.631 |
 
 ## 1. Results of the full run
 
@@ -122,5 +122,5 @@ Run from 27 November 2026, 16:30, to 30 November 2026, 17:59 (local time). Three
 | Not a test result | Session-1 validation accuracy only. Session 2 was never loaded |
 | Selection | The kept model is selected on the scoring trials. A label-shuffle check reached 0.414 with the kept model and 0.155 with the last-epoch model of the same job (`PROTOCOL_full_run.md` section 6.1). Both outcomes are reported |
 | Small sample | 9 subjects from one dataset and one laboratory |
-| No RSNN or EEGNet on these 90 folds | The comparison with the main models is from the 9-fold screens only (`../v2.x/`, `SCREEN_README.md`) |
+| No RSNN on these 90 folds; EEGNet only from a later run | The RSNN has no score on these folds: its comparison is from the 9-fold screens only (`../v2.x/`, `SCREEN_README.md`). EEGNet was not part of this run. The v2.2b full run (`../v2.2b-full/`) later scored the saved EEGNet models of the v1 run on the same 58 validation trials of every fold: 0.631, against 0.474 to 0.550 for the eight arms here (kept model). This is a description; no test between the two runs was planned |
 | Spiking forms are hybrids | Gates and recurrence use the analog membrane potential. Only the output of the layer is spikes |

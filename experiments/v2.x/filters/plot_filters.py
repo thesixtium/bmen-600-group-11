@@ -26,8 +26,7 @@ import torch  # noqa: E402
 from scipy.signal import freqz  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-# The checkpoints are not in the repository (size); the v1 run writes them to this folder.
-CKPT = HERE.parents[1] / "v1" / "results" / "checkpoints" / "ann"  # EEGNet checkpoints of the v1 run (not in the repository)
+CKPT = HERE.parents[1] / "v1" / "results" / "20261029_141407" / "checkpoints" / "ann"  # EEGNet checkpoints of the v1 run
 FS = 128.0          # sampling rate after preprocessing (Hz)
 N_FREQ = 1024       # frequency grid points on 0..64 Hz
 EXAMPLE = (3, 0)    # representative fold shown in filters_example.png
