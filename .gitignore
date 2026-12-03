@@ -11,3 +11,15 @@ tutorial_1_simple_example_motor_imagery.ipynb
 /rssns_for_mi_EEG/data
 /rssns_for_mi_EEG/src/__pycache__
 rssns_for_mi_EEG/results/benchmark/*/checkpoints/
+
+
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.synctex.gz
+# Python cache
+__pycache__/
+*.pyc
