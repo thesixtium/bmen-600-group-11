@@ -6,6 +6,7 @@ Slides for the final course presentation, using the results of benchmark run `20
 | Path | Content |
 |---|---|
 | `Final_Presentation.pdf` | The compiled deck (19 slides; slides 15 to 19 are backup slides after "Thank you!") |
+| `Final_Presentation.pptx` | PowerPoint copy for presenting: each slide is the PDF page as a picture, and the speaker notes hold the spoken script, the speaker of each part and the time targets. Edit the slides in `main.tex`, not here |
 | `main.tex` | The deck (Beamer) |
 | `UofC_dynamic.sty`, `assets/` | University of Calgary slide template |
 | `Images/` | Pictures used by the deck |
